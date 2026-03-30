@@ -1,0 +1,15 @@
+name: Keep Caries Detector Awake
+
+on:
+  schedule:
+    # Runs every 6 hours to stay well within the 48h limit
+    - cron: "0 */6 * * *"
+  workflow_dispatch: # This adds a "Run workflow" button for manual testing
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Space
+        run: |
+          curl -I https://huggingface.co/spaces/victorsoyvictor/caries-detector
